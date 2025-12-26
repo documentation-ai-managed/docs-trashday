@@ -1,0 +1,143 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Trashday, ensuring you stay informed on new features and fixes.
+---
+
+## Recent Releases
+
+Stay current with Trashday's evolution. You receive automatic updates, but review these notes to understand new capabilities in routing, payments, and operations. Each release focuses on streamlining trash hauling workflows, reducing missed pickups, and simplifying customer payments.
+
+<Callout kind="info">
+  Check your dashboard at https://dashboard.trashday.io/updates for deployment status and rollback options.
+</Callout>
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added AI-powered route optimization that dynamically adjusts based on traffic and weather data.
+- Introduced one-click payment disputes resolution for customers directly in the driver app.
+
+## Improvements
+
+- Enhanced payment processing speed by `>30%` with new gateway integrations.
+- Routing engine now supports bulk address imports via CSV for faster setup.
+
+## Bug Fixes
+
+- Fixed missed pickup notifications not triggering for recurring routes.
+- Resolved payment follow-up emails duplicating during high-volume days.
+
+To leverage the new routing features, update your route config:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const trashday = new TrashdayClient({ apiKey: 'YOUR_API_KEY' });
+  const optimizedRoutes = await trashday.optimizeRoutes({
+    addresses: csvData,
+    constraints: { traffic: true, weather: true }
+  });
+  ```
+  ```python
+  from trashday import TrashdayClient
+  client = TrashdayClient(api_key='YOUR_API_KEY')
+  optimized_routes = client.optimize_routes(
+      addresses=csv_data,
+      constraints={'traffic': True, 'weather': True}
+  )
+  ```
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-09-20" description="v2.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched customer self-service portal for schedule changes and payments.
+- Integrated real-time GPS tracking for drivers with geofencing alerts.
+
+## Improvements
+
+- Payment reconciliation dashboard now auto-matches `95%` of transactions.
+
+## Bug Fixes
+
+- Corrected route recalculation errors during unexpected detours.
+- Patched security vulnerability in payment webhook endpoints.
+
+**Breaking Change:** Route API now requires `version: "v2"` header. Update your integrations:
+
+```
+Authorization: Bearer YOUR_TOKEN
+Trashday-Version: v2
+```
+
+</Update>
+
+<Update label="2024-08-10" description="v1.9.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Performance boost: Dashboard loads `2x` faster with optimized queries.
+- Added bulk edit for customer payment plans.
+
+## Bug Fixes
+
+- Fixed invoice generation failing for routes with special characters in addresses.
+- Resolved driver app crashes on Android during route sync.
+
+</Update>
+
+## Upgrade Process
+
+Follow these steps to ensure smooth updates:
+
+<Steps>
+  <Step title="Review Changes" icon="book-open">
+
+  Read the release notes above and test in staging.
+
+  </Step>
+  <Step title="Backup Data" icon="database">
+
+```
+pg_dump trashday_prod > trashday_backup_$(date +%Y%m%d).sql
+```
+
+  </Step>
+  <Step title="Deploy Update" icon="rocket">
+
+  Use the dashboard or CLI:
+
+  ```
+  trashday-cli upgrade --version 2.1.0 --env production
+  ```
+
+  </Step>
+  <Step title="Verify Routes" icon="check-circle">
+
+  Run a test route optimization and confirm payments process correctly.
+
+  </Step>
+</Steps>
+
+## Upcoming Features
+
+Get a preview of what's next. Provide feedback via https://feedback.trashday.io.
+
+<Columns cols={2}>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="/docs/analytics">
+    Predictive insights for pickup efficiency and revenue forecasting.
+  </Card>
+  <Card title="Driver Mobile 2.0" icon="smartphone" href="/docs/driver-app">
+    Voice-activated route navigation and hands-free customer check-in.
+  </Card>
+  <Card title="Enterprise Integrations" icon="link" href="/docs/integrations">
+    ERP and accounting system sync for seamless operations.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Join the beta program at https://dashboard.trashday.io/beta to test upcoming releases early.
+</Callout>

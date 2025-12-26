@@ -1,0 +1,132 @@
+---
+title: Getting Started with Trashday
+description: Set up your Trashday account and complete your first steps to begin managing trash hauling operations efficiently.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+Before starting, ensure you have:
+- A valid email address for account verification
+- Basic company details like name, address, and phone number
+- Access to your billing information for subscription setup
+</Callout>
+
+## Create and Verify Your Account
+
+Sign up at [https://trashday.io](https://trashday.io) to get started. Follow these steps to create and activate your account.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Navigate to the sign-up page and enter your email, company name, and a secure password.
+    
+    Choose your subscription plan based on your fleet size.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification email from Trashday.
+    
+    Click the verification link to activate your account.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the login page and sign in with your credentials.
+    
+    You'll land on the main dashboard.
+  </Step>
+</Steps>
+
+## Dashboard Tour
+
+The Trashday dashboard centralizes your operations. Key sections include:
+
+<Columns cols={3}>
+  <Card title="Routes" icon="map" href="#routes">
+    View and manage scheduled pickups.
+  </Card>
+  <Card title="Customers" icon="users" href="#customers">
+    Track customer accounts and billing.
+  </Card>
+  <Card title="Fleet" icon="truck" href="/introduction#fleet">
+    Monitor trucks and driver assignments.
+  </Card>
+</Columns>
+
+## Set Up Company Information
+
+Configure your profile to enable features like automated billing and route optimization.
+
+<Steps>
+  <Step title="Navigate to Settings" icon="settings">
+    Click your profile icon in the top-right corner and select `Settings > Company`.
+  </Step>
+  <Step title="Enter Details" icon="edit-3">
+    Fill in your company address, phone, service area, and billing preferences.
+    
+    Upload your logo for branded invoices.
+  </Step>
+  <Step title="Save and Test" icon="check-circle">
+    Save changes and verify by previewing a sample invoice.
+  </Step>
+</Steps>
+
+## Add Your First Route or Customer
+
+<Callout kind="tip">
+Start small: Add one customer and route to test the full workflow.
+</Callout>
+
+<Tabs>
+  <Tab title="Add Customer" icon="user-plus">
+    1. Go to `Customers > New Customer`.
+    2. Enter name, address, pickup schedule, and bin types.
+    3. Assign pricing tier and save.
+    
+    Example customer data:
+    
+    ````json
+    {
+      "name": "Smith Residence",
+      "address": "123 Main St, Anytown, USA",
+      "schedule": "Weekly on Wednesday",
+      "binType": "Standard 96-gallon"
+    }
+    ````
+  </Tab>
+  <Tab title="Add Route" icon="map">
+    1. Navigate to `Routes > New Route`.
+    2. Select customers, assign truck and driver.
+    3. Set start time and optimize sequence.
+    
+    Use the map view to visualize.
+  </Tab>
+</Tabs>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Integrate API" icon="code" href="/authentication">
+    Connect Trashday to your existing systems.
+  </Card>
+  <Card title="Explore Features" icon="book-open" href="/introduction">
+    Dive into advanced routing and billing.
+  </Card>
+</Columns>
+
+<CodeGroup tabs="JavaScript,cURL">
+  ````javascript
+  // Fetch your first customer via API
+  const response = await fetch('https://api.trashday.io/v1/customers', {
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY'
+    }
+  });
+  const customers = await response.json();
+  console.log(customers);
+  ````
+  
+  ````bash
+  curl -H "Authorization: Bearer YOUR_API_KEY" \
+       https://api.trashday.io/v1/customers
+  ````
+</CodeGroup>
+
+You're now ready to streamline your trash hauling operations with Trashday!
